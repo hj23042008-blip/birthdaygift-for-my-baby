@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3b1232">
+  <title>Happy Birthday, Umang</title>
+  <style>
+    :root { --ink:#fff7fb; --pink:#ff6fae; --rose:#ff3d81; --violet:#7d3d76; --deep:#210d25; --gold:#ffd47e; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; min-width:320px; color:var(--ink); font-family:ui-rounded, "Avenir Next", Avenir, "Segoe UI", sans-serif; background:radial-gradient(circle at 50% 0%, #6c285c 0%, #3b123d 38%, var(--deep) 88%); overflow-x:hidden; }
+    canvas#sky { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:0; }
+    main { position:relative; z-index:1; max-width:1080px; margin:auto; padding:24px; }
+    .hero { min-height:100svh; display:grid; grid-template-columns:1.05fr .95fr; align-items:center; gap:24px; }
+    .eyebrow { color:#ffd3e5; font-size:.78rem; font-weight:800; text-transform:uppercase; letter-spacing:.18em; margin:0 0 14px; }
+    h1 { margin:0; font-family:Georgia, serif; font-size:clamp(3.1rem, 8vw, 6.7rem); line-height:.92; text-wrap:balance; text-shadow:0 4px 30px #ff4a9080; }
+    h1 em { display:block; font-style:italic; color:#ffb6d3; }
+    .lead { max-width:490px; color:#ffeaf3; font-size:clamp(1rem, 2vw, 1.18rem); line-height:1.75; margin:24px 0; }
+    .controls { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+    button { border:0; border-radius:999px; padding:14px 20px; color:#40102d; background:#fff4f8; font:700 .95rem inherit; cursor:pointer; transition:transform .2s, box-shadow .2s, background .2s; box-shadow:0 8px 25px #13061140; }
+    button:hover { transform:translateY(-2px); box-shadow:0 12px 28px #13061160; }
+    button.primary { color:white; background:linear-gradient(120deg, var(--rose), #bd4fc4); }
+    .note { margin:14px 0 0; font-size:.82rem; color:#e9bdd3; }
+    .tree-card { position:relative; min-height:500px; border:1px solid #ffd3e552; border-radius:32px; overflow:hidden; background:linear-gradient(155deg, #37153895, #11081780); box-shadow:inset 0 1px #fff7, 0 25px 65px #15071b66; }
+    #tree { position:absolute; inset:0; width:100%; height:100%; }
+    .tree-caption { position:absolute; left:0; right:0; bottom:20px; text-align:center; font-family:Georgia, serif; font-style:italic; color:#ffd2e4; font-size:1.05rem; pointer-events:none; }
+    section { padding:80px 0; }
+    .section-title { font-family:Georgia, serif; font-size:clamp(2rem, 4vw, 3rem); text-align:center; margin:0 0 14px; }
+    .section-intro { text-align:center; color:#f5cfe0; max-width:610px; margin:0 auto 34px; line-height:1.65; }
+    .letter { max-width:760px; margin:auto; padding:clamp(25px, 5vw, 50px); border-radius:28px; background:linear-gradient(130deg, #fff6fa, #ffe4ef); color:#542241; box-shadow:0 20px 50px #10041266; }
+    .letter p { font-family:Georgia, serif; font-size:clamp(1.08rem, 2.2vw, 1.35rem); line-height:1.9; margin:0; }
+    #typed::after { content:"|"; color:#f13b7e; animation:blink .7s infinite; }
+    @keyframes blink { 50% { opacity:0; } }
+    .counter { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; max-width:720px; margin:30px auto 0; }
+    .unit { padding:20px 8px; text-align:center; border-radius:18px; background:#ffffff13; border:1px solid #ffe2ef36; backdrop-filter:blur(7px); }
+    .number { display:block; color:#ffd1e3; font-size:clamp(1.65rem, 4vw, 2.6rem); font-weight:800; font-variant-numeric:tabular-nums; }
+    .label { font-size:.75rem; text-transform:uppercase; letter-spacing:.12em; color:#e6b9d0; }
+    .date-form { max-width:460px; margin:25px auto 0; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+    input { padding:12px 14px; border:1px solid #ffd8e872; border-radius:12px; color:white; background:#210d2588; font:inherit; color-scheme:dark; }
+    footer { padding:25px 0 45px; color:#d7a9c1; text-align:center; font-size:.9rem; }
+    .heart { position:fixed; z-index:4; width:15px; height:15px; pointer-events:none; background:#ff75ab; transform:rotate(45deg); animation:fly 1.2s ease-out forwards; }
+    .heart::before,.heart::after { content:""; position:absolute; width:15px; height:15px; border-radius:50%; background:inherit; }
+    .heart::before { left:-7px; } .heart::after { top:-7px; }
+    @keyframes fly { to { transform:translate(var(--x), -180px) rotate(405deg) scale(.2); opacity:0; } }
+    @media (max-width:760px) { main { padding:17px; } .hero { grid-template-columns:1fr; padding:45px 0 25px; } .hero-copy { text-align:center; } .lead { margin-left:auto; margin-right:auto; } .controls { justify-content:center; } .tree-card { min-height:410px; } section { padding:56px 0; } }
+  </style>
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">A little universe made for you</p>
+        <h1>Happy Birthday,<em>Umang ❤️</em></h1>
+        <p class="lead">Today is for celebrating the wonderful, kind, unforgettable person you are — and all the brightness you bring into my world.</p>
+        <div class="controls">
+          <button class="primary" id="music" aria-pressed="false">♪ Play our little song</button>
+          <button id="celebrate">Send some love ♥</button>
+        </div>
+        <p class="note" id="music-note">Tap play for a gentle birthday melody.</p>
+      </div>
+      <div class="tree-card" aria-label="An animated blooming heart tree"><canvas id="tree"></canvas><div class="tree-caption">Every branch leads back to you.</div></div>
+    </section>
+
+    <section>
+      <h2 class="section-title">A note from my heart</h2>
+      <p class="section-intro">The words are small compared with what I feel — but they are all yours.</p>
+      <article class="letter"><p id="typed"></p></article>
+    </section>
+
+    <section>
+      <h2 class="section-title">Our story, still growing</h2>
+      <p class="section-intro">Every second with you is a favorite one. Set the date your story began and this page will keep count.</p>
+      <div class="counter" aria-label="Time together"><div class="unit"><span class="number" id="days">0</span><span class="label">days</span></div><div class="unit"><span class="number" id="hours">0</span><span class="label">hours</span></div><div class="unit"><span class="number" id="mins">0</span><span class="label">minutes</span></div><div class="unit"><span class="number" id="secs">0</span><span class="label">seconds</span></div></div>
+      <div class="date-form"><input id="start-date" type="datetime-local" aria-label="The date your story began"><button id="save-date">Set our date</button></div>
+    </section>
+    <footer>Made with all my love, just for you. ♥</footer>
+  </main>
+  <script>
+    // Personalize these two lines to make this page completely yours.
+    const loveLetter = "Happy birthday, Umang. Thank you for being the calm in my chaos, the warmth in my days, and the smile I never want to lose. I hope this new year brings you every beautiful thing you deserve. No matter where life takes us, I will always be cheering for you. Here is to more laughs, more little adventures, and a thousand more reasons to fall for you. I love you — today, tomorrow, and always.";
+    const defaultStart = "2024-01-01T00:00";
+
+    const $ = id => document.getElementById(id);
+    let storyStart = localStorage.getItem('our-special-date') || defaultStart;
+    $('start-date').value = storyStart;
+    $('save-date').onclick = () => { if ($('start-date').value) { storyStart = $('start-date').value; localStorage.setItem('our-special-date', storyStart); burst(innerWidth/2, innerHeight/2, 18); } };
+    function counter() { let n = Math.max(0, Date.now() - new Date(storyStart).getTime()); const d=Math.floor(n/864e5); n%=864e5; const h=Math.floor(n/36e5); n%=36e5; const m=Math.floor(n/6e4); const s=Math.floor(n/1000)%60; [['days',d],['hours',h],['mins',m],['secs',s]].forEach(([id,v])=>$ (id).textContent=v); }
+    counter(); setInterval(counter,1000);
+
+    let i=0; (function type(){ $('typed').textContent=loveLetter.slice(0,i++); if(i<=loveLetter.length) setTimeout(type, i<40?70:18); })();
+    function heart(x,y) { const h=document.createElement('i'); h.className='heart'; h.style.left=x+'px'; h.style.top=y+'px'; h.style.setProperty('--x',(Math.random()*140-70)+'px'); h.style.background=['#ff5f9c','#ff9bc2','#ffd16f'][Math.floor(Math.random()*3)]; document.body.appendChild(h); setTimeout(()=>h.remove(),1250); }
+    function burst(x,y,count=10) { for(let n=0;n<count;n++) setTimeout(()=>heart(x+(Math.random()-.5)*50,y+(Math.random()-.5)*40),n*45); }
+    $('celebrate').onclick = e => burst(e.clientX||innerWidth/2,e.clientY||innerHeight/2,22);
+
+    // A small in-browser melody: it needs a click, so it respects autoplay rules.
+    let audio, playing=false, timer;
+    $('music').onclick = () => { if(playing) return stopMusic(); audio ||= new (window.AudioContext||window.webkitAudioContext)(); audio.resume(); playing=true; $('music').textContent='❚❚ Pause our little song'; $('music').setAttribute('aria-pressed','true'); $('music-note').textContent='A gentle melody, playing just for you.'; let notes=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46]; let k=0; const play=()=>{ if(!playing)return; const o=audio.createOscillator(), g=audio.createGain(); o.type='sine'; o.frequency.value=notes[k++%notes.length]; g.gain.setValueAtTime(.0001,audio.currentTime); g.gain.exponentialRampToValueAtTime(.09,audio.currentTime+.03); g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.45); o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime+.5); burst(innerWidth*.5,innerHeight*.2,1); timer=setTimeout(play,520); }; play(); };
+    function stopMusic(){ playing=false; clearTimeout(timer); $('music').textContent='♪ Play our little song'; $('music').setAttribute('aria-pressed','false'); $('music-note').textContent='Tap play for a gentle birthday melody.'; }
+
+    const tree=$('tree'), t=tree.getContext('2d');
+    function resizeTree(){ const r=tree.getBoundingClientRect(), d=devicePixelRatio||1; tree.width=r.width*d; tree.height=r.height*d; t.setTransform(d,0,0,d,0,0); drawTree(r.width,r.height); }
+    function branch(x,y,len,a,depth){ if(depth<0)return; const ex=x+Math.cos(a)*len, ey=y+Math.sin(a)*len; t.strokeStyle=depth<3?'#9a5178':'#e1a3bd'; t.lineWidth=Math.max(1,depth*1.2); t.beginPath();t.moveTo(x,y);t.quadraticCurveTo(x+Math.cos(a-.2)*len*.55,y+Math.sin(a-.2)*len*.55,ex,ey);t.stroke(); if(depth===0){ for(let q=0;q<2;q++){ const px=ex+(Math.random()-.5)*16,py=ey+(Math.random()-.5)*16; t.fillStyle=['#ff5b9b','#ff95bc','#ffd1df'][Math.floor(Math.random()*3)]; t.beginPath();t.arc(px,py,3+Math.random()*3,0,Math.PI*2);t.fill(); } return; } branch(ex,ey,len*.72,a-.48-Math.random()*.14,depth-1); branch(ex,ey,len*.72,a+.48+Math.random()*.14,depth-1); }
+    function drawTree(w,h){ t.clearRect(0,0,w,h); const g=t.createRadialGradient(w*.5,h*.3,0,w*.5,h*.3,w*.55);g.addColorStop(0,'#ff71ad33');g.addColorStop(1,'transparent');t.fillStyle=g;t.fillRect(0,0,w,h); t.lineCap='round'; branch(w*.5,h*.92,h*.2,-Math.PI/2,8); }
+    new ResizeObserver(resizeTree).observe(tree); resizeTree();
+
+    const sky=$('sky'), s=sky.getContext('2d'); let stars=[];
+    function resizeSky(){ sky.width=innerWidth*(devicePixelRatio||1);sky.height=innerHeight*(devicePixelRatio||1);s.setTransform(devicePixelRatio||1,0,0,devicePixelRatio||1,0,0);stars=Array.from({length:Math.min(100,innerWidth/11)},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.5+.3,p:Math.random()*6.28})); }
+    function paint(){ s.clearRect(0,0,innerWidth,innerHeight); stars.forEach(a=>{a.p+=.018;s.globalAlpha=.25+Math.sin(a.p)*.2;s.fillStyle='#ffe8ad';s.beginPath();s.arc(a.x,a.y,a.r,0,7);s.fill();});s.globalAlpha=1;requestAnimationFrame(paint); }
+    addEventListener('resize',resizeSky);resizeSky();paint();
+  </script>
+</body>
+</html>
